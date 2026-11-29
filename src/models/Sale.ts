@@ -31,6 +31,7 @@ export interface ISale {
   invoiceNumber: string;
   customer?: mongoose.Types.ObjectId;
   customerName?: string;
+  customerPhone?: string;
   invoiceDate: Date;
   dueDate?: Date;
   items: ISaleItem[];
@@ -94,6 +95,7 @@ const saleSchema = new Schema<ISaleDocument>(
     invoiceNumber: { type: String, required: true, unique: true, trim: true },
     customer: { type: Schema.Types.ObjectId, ref: 'Customer', default: null },
     customerName: String,
+    customerPhone: String,
     invoiceDate: { type: Date, default: Date.now },
     dueDate: Date,
     items: [saleItemSchema],

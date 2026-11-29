@@ -81,6 +81,7 @@ export async function createSale(data: CreateSaleInput, userId: string) {
   const sale = await Sale.create({
     invoiceNumber,
     customerName: data.customerName || 'Walk-in Customer',
+    customerPhone: data.customerPhone || undefined,
     invoiceDate: new Date(),
     items: saleItems,
     subtotal,
@@ -375,6 +376,7 @@ export async function updateSale(id: string, data: UpdateSaleInput, userId: stri
         paymentStatus,
         ...(data.paymentMethod ? { paymentMethod: data.paymentMethod } : {}),
         ...(data.customerName !== undefined ? { customerName: data.customerName || 'Walk-in Customer' } : {}),
+        ...(data.customerPhone !== undefined ? { customerPhone: data.customerPhone || undefined } : {}),
         ...(data.notes !== undefined ? { notes: data.notes } : {}),
       };
 
